@@ -1,0 +1,10 @@
+{
+    "name": "YaleModernDoor",
+    "albedoColor": [0.75, 0.7, 0.6], 
+    "roughness": 0.85,
+    "metallic": 0.05,
+    "albedoTexture": "textures/wood_oak_vertical_grain.jpg",
+    "bumpTexture": "textures/wood_oak_normal.png",
+    "useAlphaFromAlbedoTexture": false,
+    "directIntensity": 1.2
+  }

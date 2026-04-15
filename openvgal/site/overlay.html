@@ -1,0 +1,121 @@
+<div id="openvgal-screen-grid" class="openvgal-screen-grid" aria-hidden="true"></div>
+
+
+
+<div id="permanent-overlay" class="overlay-root">
+
+
+    <div class="overlay-bar-header">
+        <div class="quick-access-controls">
+            <button class="mini-btn italic" title="Toggle Hide (α)" onclick="openvgalOnToggleArtworkHiddenClick()">α</button>
+            <button class="mini-btn italic" title="Replace Image (P)" onclick="document.getElementById('artworkReplaceInput').click()">P</button>
+            
+            <span class="bar-divider">|</span>
+
+            <div id="dialSize" class="mini-dial dial-flat-orange" title="Drag to Resize">⤢</div>
+            
+            <span class="bar-divider">|</span>
+
+            <div id="dialNudgeUp" class="mini-dial dial-flat-green" title="Drag Up/Down">⊹</div>
+            <button class="mini-btn reset-btn" title="Reset Vertical" onclick="openvgalResetNudgeUp()">θ</button>
+
+            <span class="bar-divider">|</span>
+
+            <div id="dialNudgeAlong" class="mini-dial dial-flat-green" title="Drag Left/Right">Φ</div>
+            <button class="mini-btn reset-btn" title="Reset Horizontal" onclick="openvgalResetNudgeAlong()">θ</button>
+
+            <span class="bar-divider">|</span>
+
+            <button class="mini-btn serif-font" title="Zoom (Ω)" onclick="openvgalOnOmegaFramingClick()">Ω</button>
+            
+            <span class="bar-divider">|</span>
+
+            <button class="mini-btn nav-square-btn" onclick="manual_move_backward()">&#x25C0;</button>
+            &nbsp;
+            <button class="mini-btn nav-square-btn" onclick="manual_move_forward()">&#x25B6;</button>
+
+            <span class="bar-divider">|</span>
+
+            <input type="color" id="wallColorPickerMini" class="wall-picker-mini" oninput="openvgalOnWallColorInput(this)">
+            
+            <label class="mini-tick">
+                <input type="checkbox" id="plaquesToggleMini" onchange="syncCheckboxes(this, 'plaquesToggle')"> <i>i</i>
+            </label>
+            <label class="mini-tick">
+                <input type="checkbox" id="screenGridToggleMini" onchange="syncCheckboxes(this, 'screenGridToggle')"> #
+            </label>
+
+            <span class="bar-divider">|</span>
+
+            <span class="user-name-tag">SPENCER GILBERT |&nbsp;</span>
+        </div>
+
+        <button type="button" id="overlayMinMaxBtn" class="overlay-minmax-btn" onclick="openvgalToggleOverlayCollapse()">—</button>
+    </div>
+
+
+
+
+    <div id="overlayBarBody" class="overlay-bar-body">
+        
+        <div class="overlay-nudge-panel">
+            <div class="overlay-nudge-row" title="Slide along the wall (local X)">
+                <label class="artwork-nudge-label" for="artworkNudgeAlong">Along wall</label>
+                <input type="range" id="artworkNudgeAlong" class="artwork-nudge-slider artwork-nudge-slider-wide" min="-10289" max="10289" value="0" step="1" disabled oninput="openvgalOnNudgeSliderInput()">
+                <span id="artworkNudgeAlongVal" class="artwork-nudge-val">0</span>
+                <button type="button" class="nudge-reset-btn artwork-nudge-reset" disabled title="Reset" onclick="openvgalResetNudgeAlong()">θ</button>
+            </div>
+            <div class="overlay-nudge-row" title="Vertical offset on the wall (local Y)">
+                <label class="artwork-nudge-label" for="artworkNudgeUp">Up / down</label>
+                <input type="range" id="artworkNudgeUp" class="artwork-nudge-slider artwork-nudge-slider-wide" min="-10289" max="10289" value="0" step="1" disabled oninput="openvgalOnNudgeSliderInput()">
+                <span id="artworkNudgeUpVal" class="artwork-nudge-val">0</span>
+                <button type="button" class="nudge-reset-btn artwork-nudge-reset" disabled title="Reset" onclick="openvgalResetNudgeUp()">θ</button>
+            </div>
+        </div>
+
+        <div class="overlay-bottom-row">
+            
+            <div class="overlay-section" id="artwork-section">
+                <div class="artwork-section-header">
+                    <p class="artwork-section-title">Artwork</p>
+                    <button type="button" id="artworkOmegaBtn" class="nudge-reset-btn artwork-omega-btn" disabled title="Zoom (Ω)" onclick="openvgalOnOmegaFramingClick()">Ω</button>
+                </div>
+                <p id="artwork-info"></p>
+                <div class="artwork-resize-row">
+                    <label class="artwork-resize-label" for="artworkSizeSlider">Size</label>
+                    <input type="range" id="artworkSizeSlider" class="artwork-size-slider" min="25" max="300" value="100" step="5" disabled oninput="openvgalOnArtworkResizeSlider(this)">
+                    <span id="artworkSizeValue" class="artwork-size-value">100%</span>
+                </div>
+                <div class="artwork-edit-rows">
+                    <input type="file" id="artworkReplaceInput" accept="image/*" style="display:none" onchange="openvgalOnArtworkReplaceFile(this)">
+                    <button type="button" class="action-button artwork-edit-control" disabled onclick="document.getElementById('artworkReplaceInput').click()">Replace image…</button>
+                    <button type="button" id="artworkRemoveBtn" class="action-button artwork-edit-control" disabled onclick="openvgalOnToggleArtworkHiddenClick()">Hide from wall</button>
+                </div>
+            </div>
+
+            <div class="overlay-section" id="navigation-section">
+                <p class="artwork-section-title">Gallery Navigation</p>
+                <div class="nav-buttons">
+                    <button class="nav-button" onclick="manual_move_backward()">&#x25C0;</button>
+                    <button class="nav-button" onclick="manual_move_forward()">&#x25B6;</button>
+                </div>
+            </div>
+
+            <div class="overlay-section" id="view-settings-section">
+                <p class="artwork-section-title">Appearance</p>
+                <div class="settings-row">
+                    <div class="settings-item">
+                        <input type="color" id="wallColorPicker" class="wall-picker-mini" oninput="openvgalOnWallColorInput(this)">
+                    </div>
+                    <label class="settings-tick">
+                        <input type="checkbox" id="plaquesToggle" onchange="if(typeof togglePlaques==='function')togglePlaques(this)"> Plaques
+                    </label>
+                    <label class="settings-tick">
+                        <input type="checkbox" id="screenGridToggle" onchange="if(typeof openvgalToggleScreenGrid==='function')openvgalToggleScreenGrid(this)"> Grid
+                    </label>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
